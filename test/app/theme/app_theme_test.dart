@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/app/theme/app_theme.dart';
 import 'package:flutter_app/app/theme/custom_color_scheme.dart';
-import 'package:flutter_app/assets/fonts.gen.dart';
 import 'package:flutter_app/common/component/custom_button/custom_button_primary.dart';
 import 'package:flutter_app/common/extension/build_context.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,7 +18,13 @@ void main() {
         expect(theme.colorScheme.onPrimary, legacyColors.onPrimary);
         expect(theme.colorScheme.surface, legacyColors.surface);
         expect(theme.colorScheme.onSurface, legacyColors.onSurface);
-        expect(theme.textTheme.titleMedium?.fontFamily, FontFamily.clashDisplay);
+        // Every role uses the platform sans-serif from Material typography,
+        // so Hangul and Latin headings render in one consistent family.
+        final bodyFontFamily = theme.textTheme.bodyMedium?.fontFamily;
+        expect(theme.textTheme.displayLarge?.fontFamily, bodyFontFamily);
+        expect(theme.textTheme.headlineMedium?.fontFamily, bodyFontFamily);
+        expect(theme.textTheme.titleMedium?.fontFamily, bodyFontFamily);
+        expect(theme.textTheme.titleMedium?.fontFamily, isNot('ClashDisplay'));
         expect(theme.textTheme.titleMedium?.fontSize, 16);
         expect(theme.textTheme.bodyMedium?.color, legacyColors.onSurface);
 

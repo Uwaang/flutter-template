@@ -123,8 +123,3 @@ flutter:
     - .env-development
     - assets/png/
     - assets/svg/
-
-  fonts:
-    - family: ClashDisplay
-      fonts:
-        - asset: assets/fonts/ClashDisplay.ttf
