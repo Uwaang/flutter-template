@@ -44,7 +44,7 @@ Use this file as the entrypoint for automated work in this repository.
 ## Safety Notes
 - Keep secrets in an external private store. Local `.env*` files are gitignored; CI-only environment fixtures contain no credentials. Never add secrets to commits, PRs, logs, or public artifacts.
 - Supabase Auth initializes only with a public project URL/key pair; without it, the first-screen mock is UI-only. Firebase Auth, Messaging, Analytics, Crashlytics and Remote Config are not active SDK integrations; local notification and freeRASP services are not bundled.
-- CI builds compile-only unsigned/synthetic platform artifacts. Production signing, releases and store distribution require separate private setup and explicit authorization.
+- CI builds compile-only unsigned/synthetic platform artifacts. The only signed output is the opt-in `.github/workflows/release-android.yml` (GitHub Releases APK for Obtainium), which runs on `vX.Y.Z` tags only when the repository owner has configured `ANDROID_RELEASE_*` secrets. Never create or push release tags, or change signing, without explicit authorization; store distribution remains out of scope.
 
 ## Documentation Ownership (mandatory)
 - **Canonical human-readable documentation belongs in `docs/`.** The only documentation entrypoints at the repository root are `README.md` (overview and quick start) and `AGENTS.md` (agent instructions).
@@ -72,7 +72,7 @@ Existing skills:
 - `feature-data-flow` — build a full backend-backed feature (DTOs, entities, use cases, state, UI)
 - `upgrade` — upgrade Flutter SDK and package dependencies
 - `release-prepare` — version bump, release notes, release branch, release PR
-- `release-builds` — historical guidance only; no active signed release pipeline
+- `release-builds` — historical guidance only; the active Android path is the opt-in Obtainium workflow in `docs/CI.md`
 - `secrets-bootstrap` — historical guidance only; deleted SOPS fixtures must not be restored by default
 - `pr-review` — bug-first review of branches / diffs / PRs
 - `review-pr-comments` — triage and resolve AI or human GitHub PR feedback

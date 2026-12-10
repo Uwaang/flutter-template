@@ -59,6 +59,19 @@ Workflow: `.github/workflows/android-runtime-smoke.yml`
 
 GitHub's `workflow_dispatch` is available for workflow files published on the repository default branch. Before this branch is merged, validate the experiment in an explicitly approved isolated test run rather than claiming it has passed.
 
+## Android releases for Obtainium
+
+Workflow: `.github/workflows/release-android.yml`. It is separate from the compile-only matrix and is the only workflow with release-write permission.
+
+- Triggered by pushing a `vMAJOR.MINOR.PATCH` tag, or by `workflow_dispatch` with an existing tag to republish its APK.
+- **Opt-in:** without the four `ANDROID_RELEASE_*` repository secrets it writes a "skipped" summary and succeeds; a partial set fails. Repositories created from the template therefore stay compile-only until they configure their own key.
+- **Gates:** the tagged commit must be on `main`, and the Platform Builds run for that exact commit (push or manual dispatch) must have succeeded; it waits while that run is in progress. A docs-only commit skipped by `paths-ignore` has no such run: dispatch Platform Builds on `main` first.
+- `tool/android_release_version.py` maps the tag to `versionName=MAJOR.MINOR.PATCH` and `versionCode=MAJOR*10000000 + MINOR*10000 + PATCH` (MINOR < 1000, PATCH < 10000). `v1.0.0` equals the pubspec build number `10000000`.
+- Builds the production-flavor release APK with placeholder environment files (mock-only Auth), signs it through the `ANDROID_RELEASE_*` variables read by `android/app/build.gradle`, refuses an APK signed by the public debug keystore, and attaches `<repository>-vX.Y.Z.apk` to the GitHub Release. Notes come from `.github/release-notes/<tag>.md` when present.
+- iOS, macOS, Windows, Linux and Web are not released here. Another platform can attach assets to the same tag's Release in a separate workflow.
+
+One-time key, secret and Obtainium steps are in [Project setup](PROJECT_SETUP.md#obtainium-android-releases-opt-in-one-time-per-repository).
+
 ## Real Supabase authentication
 
 SDK, browser and Android live-auth tests remain **opt-in only** and must use a disposable test project. These tests can create real anonymous users, so they must never run automatically on public pull requests or against a production backend. See [Supabase-first setup](SUPABASE_FIRST.md) and [QA](QA.md).
@@ -69,6 +82,7 @@ SDK, browser and Android live-auth tests remain **opt-in only** and must use a d
 - Do not add private CI YAML, internal DNS/IP addresses, personal directories, credentials, protected variables or signed release keys to public source or build logs.
 - Inherited Firebase app-distribution and Play Store workflow examples are not part of the active repository CI. Do not reinstate them without a separate release design and review.
 - Host compilation is **not** GUI-runtime validation on Windows/macOS/iOS, production code signing, full OAuth verification or App Store/Play Store deployment.
+- The opt-in Android release job reads its signing key only from repository secrets, never from source, and never signs with the committed debug keystore.
 - The original upstream STRV license and attribution remain in source control.
 
 See [Project setup](PROJECT_SETUP.md) for local configuration and private signing guidance, and [Project overview](PROJECT_OVERVIEW.md) for the app's actual startup integrations.

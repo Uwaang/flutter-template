@@ -9,6 +9,8 @@ model: claude-sonnet-4-6
 
 **This is inherited STRV release documentation, not a currently enabled distribution workflow.** Current GitHub Actions are compile-only; inherited Firebase/Play Store distribution YAML files have been removed from the canonical public branch and preserved only in private historical source. **Do not create release tags or attempt distribution from this skill** without a separate, explicit release plan, validated signing, and an enabled reviewed workflow. See `docs/CI.md`.
 
+The one active signed path is `.github/workflows/release-android.yml`: an opt-in `vMAJOR.MINOR.PATCH` tag publishes a signed APK to GitHub Releases for Obtainium (see `docs/CI.md` and `docs/PROJECT_SETUP.md`). Only push such a tag when the user explicitly asks. The Play Store and iOS flows below remain historical.
+
 Use the archival instructions below only when a real release process has been explicitly configured and approved.
 
 ## Read First
