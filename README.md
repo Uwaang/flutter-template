@@ -52,6 +52,7 @@ Documentation belongs under `docs/` except these two root entrypoints (`README.m
 
 - **GitHub `main` is canonical.** Submit changes through GitHub branches and pull requests. Never copy personal NAS, workstation or private CI details into the public repository.
 - Public CI is secret-free. Hosted Android AAB/iOS compilation artifacts are **not** signed store releases. See [CI](docs/CI.md).
+- An opt-in tag workflow can publish a signed Android APK to GitHub Releases for [Obtainium](https://github.com/ImranR98/Obtainium) once a repository adds its own signing secrets. See [Project setup](docs/PROJECT_SETUP.md#obtainium-android-releases-opt-in-one-time-per-repository).
 - Inherited Firebase-era app distribution and Play Store pipelines are **not shipped** in the active public CI. Do not re-enable these SDKs or release jobs without a separate decision. See [Supabase-first setup](docs/SUPABASE_FIRST.md).
 - Real anonymous Auth smoke tests may create users; they require explicit opt-in and a disposable test project. See [QA](docs/QA.md).
 

@@ -155,7 +155,7 @@ For icon/splash generation, app renaming or keystore handling, follow `docs/PROJ
 - The repo contains release-oriented files and commands such as `release_notes.txt`, Android app bundle generation, and iOS IPA generation.
 - Keep release notes and version bumps consistent with the actual release task rather than changing them opportunistically during unrelated work.
 - Treat branching, tagging, and publishing flow as team policy. GitHub `main` is the canonical public repository; the PR/CI policy is documented in `docs/CI.md`. Confirm release targets before changing branches, tags or distribution.
-- For build validation use the current GitHub Actions compile matrix or `make build-web`; signed release tasks require separate design and private configuration.
+- For build validation use the current GitHub Actions compile matrix or `make build-web`. Signed Android APKs are published only by the opt-in tag workflow described in `docs/CI.md`; other signed release tasks require separate design and private configuration.
 
 ## Adding A New Screen
 1. Create a new folder under `lib/features/<feature>/`.

@@ -7,7 +7,7 @@ This document reflects the current GitHub `main` architecture. The template is a
 - Material 3 with shared color and type themes, Flutter's native widgets and reusable example components.
 - Riverpod with code generation, Freezed, AutoRoute, and SharedPreferences for simple local UI state.
 - Optional Supabase Auth using a public project URL and publishable key. Google/Apple use Supabase OAuth; native/desktop callbacks need independent real-device verification.
-- No bundled REST API/backend, profile database/CRUD, push/local notification service, threat detection, external analytics or signed release pipeline.
+- No bundled REST API/backend, profile database/CRUD, push/local notification service, threat detection, external analytics or store release pipeline. An opt-in tag workflow can publish a signed Android APK to GitHub Releases for Obtainium.
 
 ## Starting the app
 Entry points `lib/main_develop.dart`, `lib/main_staging.dart`, and `lib/main_production.dart` call `setupApp`:
