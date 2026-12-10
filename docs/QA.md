@@ -75,9 +75,8 @@ profile APK, launch it in an API 34 emulator, and assert the visible
 `Mock Sign In` screen. This is **not** a required merge/release gate.
 
 - Workflow: `.github/workflows/android-runtime-smoke.yml`; **manual dispatch only** after the workflow exists on the default branch. Normal PRs and `main` pushes do not launch an Android emulator.
-- Fixture: `qa/mobile/prepare_ci_env.py` derives SHA-256 signing hash from
-  the existing debug keystore and corrects the app ID in generated,
-  gitignored `.env*` files. No Firebase or OAuth credentials are supplied.
+- Fixture: the same `tool/create_ci_env.dart` placeholders as other CI jobs
+  (empty Supabase values, mock-only). No Firebase or OAuth credentials are supplied.
 - Test: `qa/mobile/run_once.sh` checks actual Android UI hierarchy and
   keeps screenshot/logcat evidence.
 - Gradle 8.14.3 distribution: checksum pinned in `android/gradle/wrapper/gradle-wrapper.properties`. The official `setup-gradle@v6` cache/validation replacement is awaiting an actual Android smoke run; do not treat it as proven yet.
