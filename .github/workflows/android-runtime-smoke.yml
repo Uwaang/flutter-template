@@ -15,8 +15,6 @@ jobs:
     name: Android profile APK reaches mock authentication
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    env:
-      FLUTTER_TEMPLATE_COMPILE_ONLY: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,8 +34,6 @@ jobs:
       - run: flutter pub get
       - run: dart run tool/create_ci_env.dart
       - run: python3 tool/prepare_native_ci.py android
-      - name: Provide valid debug signing hash to freeRASP
-        run: python3 qa/mobile/prepare_ci_env.py
       - run: flutter gen-l10n --arb-dir assets/localization --template-arb-file app_en.arb --output-localization-file app_localizations.gen.dart --output-dir lib/assets
       - run: dart run build_runner build --delete-conflicting-outputs
 
