@@ -19,7 +19,14 @@ For an actual Android release, generate a private keystore using `keytool`, for 
 keytool -genkeypair -v -keystore release.keystore -keyalg RSA -keysize 2048 -validity 20000 -storetype PKCS12 -alias YOUR_PRIVATE_ALIAS
 ```
 
-Enter a private password interactively. Never commit keystores, passwords, provisioning profiles, Google OAuth secrets, Apple private keys or any other signing material.
+Enter a private password interactively. `android/app/build.gradle` reads release signing from, in order:
+
+1. `ANDROID_RELEASE_KEYSTORE_FILE`, `ANDROID_RELEASE_STORE_PASSWORD`, `ANDROID_RELEASE_KEY_ALIAS` and `ANDROID_RELEASE_KEY_PASSWORD` environment variables (intended for CI secrets);
+2. the gitignored `android/extras/keystores/release.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword` (for local release builds).
+
+Both are optional: without them, debug/profile builds and Gradle sync still work, and a release build stops at signing rather than silently using the public debug key. Compile-only CI writes a synthetic `release.properties` with `tool/prepare_native_ci.py`.
+
+Never commit keystores, passwords, provisioning profiles, Google OAuth secrets, Apple private keys or any other signing material.
 
 The inherited `extras/secrets` SOPS/age fixtures and Makefile decrypt/deploy commands have been removed. Store project-specific secrets in a separate private system and configure signing independently for each app. Do not treat compile-only AAB or unsigned iOS artifacts as store-ready releases.
 
